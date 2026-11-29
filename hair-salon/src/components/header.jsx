@@ -2,8 +2,8 @@ import logo from '../assets/logo-brand/veloura_name.png'
 
 function Header() {
     return (
-        <header>
-            <div className='flex justify-between items-center h-20'>
+        <header className='border-b border-gray-400 shadow fixed w-full z-20 bg-[#FFFCFA]'>
+            <div className='flex justify-between items-center h-20 w-[90%] max-w-[1200px] mx-auto'>
                 <a href="#home" className='shrink-0'><img src={logo} alt="Veloura" className='w-40 sm:w-48'/></a>
 
                 <button className='lg:hidden flex flex-col gap-1 justify-center items-center w-[42px] h-[42px] bg-[#8B5E3C] rounded-md transition-colors duration-200 hover:bg-[#E8DCD1]'>
