@@ -1,8 +1,31 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 
 function Reviews() {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
+    const [isHovered, setIsHovered] = useState(false);
+    const [isFocused, setIsFocused] = useState(false);
+
+    const touchStartX = useRef(null);
+
+    const isPaused = isHovered || isFocused;
+
+    const handleTouchStart = event => {
+        touchStartX.current = event.touches[0].clientX;
+    }
+
+    const handleTouchEnd = event => {
+        const touchEndX = event.changedTouches[0].clientX;
+
+        const difference = touchStartX.current - touchEndX;
+
+        if (difference > 50) {
+            nextReview();
+        } else if (difference < -50) {
+            previousReview();
+        }
+
+        touchStartX.current = null;
+    }
 
     useEffect(() => {
         if (isPaused) return;
@@ -13,7 +36,7 @@ function Reviews() {
                     ? 0 
                     : prevIndex + 1;
             });
-        }, 2000);
+        }, 6000);
 
         return () => {
             clearInterval(timer);
@@ -66,35 +89,47 @@ function Reviews() {
         <section id="reviews" className="bg-[#F8F4F0] text-[#302A2B] py-20">
             <h2 className="w-[90%] max-w-[1200px] mx-auto text-3xl font-semibold pb-8">Reviews</h2>
 
-            <div 
-                className="w-[90%] max-w-[1200px] mx-auto flex gap-3"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
+            <div
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+
+                onFocusCapture={() => setIsFocused(true)}
+                onBlurCapture={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                        setIsFocused(false);
+                    }
+                }}
+
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
             >
 
-                {reviews[currentIndex] && (
-                    <div key={reviews[currentIndex].id} className="bg-[#FFFCFA] p-5 rounded-md flex-1">
-                        <div className="flex flex-col gap-1 mb-4">
-                            <p className="text-2xl font-semibold">{reviews[currentIndex].name}</p>
-                            <p className="text-xs font-semibold">{reviews[currentIndex].role}</p>
+                <div className="w-[90%] max-w-[1200px] mx-auto flex gap-3">
+
+                    {reviews[currentIndex] && (
+                        <div key={reviews[currentIndex].id} className="bg-[#FFFCFA] p-5 rounded-md flex-1">
+                            <div className="flex flex-col gap-1 mb-4">
+                                <p className="text-2xl font-semibold">{reviews[currentIndex].name}</p>
+                                <p className="text-xs font-semibold">{reviews[currentIndex].role}</p>
+                            </div>
+                            <p className="text-sm mb-4">{reviews[currentIndex].message}</p>
+                            <p>{reviews[currentIndex].rating}</p>
                         </div>
-                        <p className="text-sm mb-4">{reviews[currentIndex].message}</p>
-                        <p>{reviews[currentIndex].rating}</p>
-                    </div>
-                )}
-            </div>
-            
-            <div className="w-[90%] max-w-[1200px] mx-auto flex justify-between items-center mt-5">
+                    )}
+                </div>
+                
+                <div className="w-[90%] max-w-[1200px] mx-auto flex justify-between items-center mt-5">
 
-                <button 
-                    className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[[#302A2B] bg-[#FFFCFA]"
-                    onClick={previousReview}
-                >L</button>
+                    <button 
+                        className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[[#302A2B] bg-[#FFFCFA]"
+                        onClick={previousReview}
+                    >L</button>
 
-                <button 
-                    className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[#302A2B] bg-[#FFFCFA]" 
-                    onClick={nextReview}
-                >R</button>
+                    <button 
+                        className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[#302A2B] bg-[#FFFCFA]" 
+                        onClick={nextReview}
+                    >R</button>
+                </div>
             </div>
         </section>
     )
