@@ -24,11 +24,11 @@ function Contact() {
         const message = `
         Hello, I would like to book an appointment.
 
-        Name: ${formData.name}
-        Phone: ${formData.phone}
-        Service: ${formData.service}
-        Preferred Date: ${formData.date}
-        Preferred Time: ${formData.time}
+Name: ${formData.name}
+Phone: ${formData.phone}
+Service: ${formData.service}
+Preferred Date: ${formData.date}
+Preferred Time: ${formData.time}
         `;
 
         const encodedMessage = encodeURIComponent(message)
