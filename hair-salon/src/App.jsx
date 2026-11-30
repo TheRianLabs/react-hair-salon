@@ -4,6 +4,7 @@ import About from './components/about'
 import Services from './components/services'
 import Gallery from './components/gallery'
 import Reviews from './components/reviews'
+import Contact from './components/contact'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
       <Services />
       <Gallery />
       <Reviews />
+      <Contact />
     </div>
   )
 }
