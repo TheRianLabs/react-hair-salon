@@ -107,13 +107,13 @@ function Reviews() {
                 <div className="w-[90%] max-w-[1200px] mx-auto flex gap-3">
 
                     {reviews[currentIndex] && (
-                        <div key={reviews[currentIndex].id} className="bg-[#FFFCFA] p-5 rounded-md flex-1">
+                        <div key={reviews[currentIndex].id} className="bg-[#FFFCFA] p-5 rounded-md flex-1 flex flex-col h-[260px] sm:h-[220px] overflow-hidden">
                             <div className="flex flex-col gap-1 mb-4">
                                 <p className="text-2xl font-semibold">{reviews[currentIndex].name}</p>
                                 <p className="text-xs font-semibold">{reviews[currentIndex].role}</p>
                             </div>
                             <p className="text-sm mb-4">{reviews[currentIndex].message}</p>
-                            <p>{reviews[currentIndex].rating}</p>
+                            <p className="mt-auto">{reviews[currentIndex].rating}</p>
                         </div>
                     )}
                 </div>
@@ -121,7 +121,7 @@ function Reviews() {
                 <div className="w-[90%] max-w-[1200px] mx-auto flex justify-between items-center mt-5">
 
                     <button 
-                        className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[[#302A2B] bg-[#FFFCFA]"
+                        className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[#302A2B] bg-[#FFFCFA]"
                         onClick={previousReview}
                     >L</button>
 
