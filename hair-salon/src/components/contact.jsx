@@ -22,7 +22,7 @@ function Contact() {
         e.preventDefault();
 
         const message = `
-        Hello, I would like to book an appointment.
+Hello, I would like to book an appointment.
 
 Name: ${formData.name}
 Phone: ${formData.phone}
@@ -41,17 +41,17 @@ Preferred Time: ${formData.time}
     }
 
     return(
-        <section>
-            <div className="w-[90%] max-w-[1200px] mx-auto py-20">
-                <div className="flex flex-col gap-3 mb-6">
-                    <h3 className="text-3xl font-semibold text-[#302A2B]">Book Your Appointment</h3>
+        <section id="contact" className="bg-[#FFFCFA] text-[#302A2B]">
+            <div id="booking" className="mx-auto w-[90%] max-w-[1200px] py-16 lg:py-24">
+                <div className="flex flex-col mb-6">
+                    <h3 className="text-3xl font-semibold text-[#302A2B] pb-4 md:text-4xl">Book Your Appointment</h3>
                     <p className="max-w-[80ch] ">Ready for a fresh look? Get in touch with us to book your appointment. Our team is here to help you find the perfect style.</p>
                 </div>
 
                 <form action="" onSubmit={handleSubmit} className="flex flex-col gap-5">
                     
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="name" className="text-1xl font-semibold">Full name</label>
+                        <label htmlFor="name" className="text-base font-semibold">Full name</label>
                         <input 
                             type="text" 
                             id="name" 
@@ -61,12 +61,12 @@ Preferred Time: ${formData.time}
                             placeholder="Enter your full name" 
                             value={formData.name}
                             onChange={handleChange}
-                            className="max-w-[768px] bg-[#F8F4F0] text-[#302A2B] border border-[#E5DCD5] rounded-md py-2 px-4"
+                            className="w-full max-w-[768px] bg-[#F8F4F0] text-[#302A2B] border border-[#E5DCD5] rounded-md py-2 px-4"
                         />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="number" className="text-1xl font-semibold">Phone number</label>
+                        <label htmlFor="number" className="text-base font-semibold">Phone number</label>
                         <input 
                             type="tel" 
                             id="number" 
@@ -76,19 +76,19 @@ Preferred Time: ${formData.time}
                             placeholder="07069960293" 
                             value={formData.phone}
                             onChange={handleChange}
-                            className="max-w-[768px] bg-[#F8F4F0] text-[#302A2B] border border-[#E5DCD5] rounded-md py-2 px-4"
+                            className="w-full max-w-[768px] bg-[#F8F4F0] text-[#302A2B] border border-[#E5DCD5] rounded-md py-2 px-4"
                         />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="service" className="text-1xl font-semibold">Service</label>
+                        <label htmlFor="service" className="text-base font-semibold">Service</label>
                         <select 
                             name="service" 
                             id="service"
                             required
                             value={formData.service}
                             onChange={handleChange} 
-                            className="max-w-[768px] bg-[#F8F4F0] border border-[#E5DCD5] text-[#302A2B] rounded-md py-2 px-4"
+                            className="w-full max-w-[768px] bg-[#F8F4F0] border border-[#E5DCD5] text-[#302A2B] rounded-md py-2 px-4"
                         >
                             <option value="" disabled>Select a service</option>
                             <option value="hair-styling">Hair Styling</option>
@@ -98,21 +98,22 @@ Preferred Time: ${formData.time}
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="date" className="text-1xl font-semibold">Preferred date</label>
+                        <label htmlFor="date" className="text-base font-semibold">Preferred date</label>
                         <input 
                             type="date" 
+                            min={new Date().toISOString().split("T")[0]}
                             id="date" 
                             name="date" 
                             required
                             placeholder="Choose a date" 
                             value={formData.date}
                             onChange={handleChange}
-                            className="max-w-[768px] bg-[#F8F4F0] border border-[#E5DCD5] text-[#302A2B] rounded-md py-2 px-4"
+                            className="w-full max-w-[768px] bg-[#F8F4F0] border border-[#E5DCD5] text-[#302A2B] rounded-md py-2 px-4"
                         />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="time" className="text-1xl font-semibold">Preferred time</label>
+                        <label htmlFor="time" className="text-base font-semibold">Preferred time</label>
                         <input 
                             type="time" 
                             id="time" 
@@ -121,11 +122,11 @@ Preferred Time: ${formData.time}
                             placeholder="Choose a preferred time" 
                             value={formData.time}
                             onChange={handleChange}
-                            className="max-w-[768px] bg-[#F8F4F0] text-[#302A2B] border border-[#E5DCD5] rounded-md py-2 px-4"
+                            className="w-full max-w-[768px] bg-[#F8F4F0] text-[#302A2B] border border-[#E5DCD5] rounded-md py-2 px-4"
                         />
                     </div>
-
-                    <button type="submit" className="text-[#FFFCFA] self-start whitespace-nowrap bg-[#C98F9B] py-3 px-5 border-none mt-3 transition-colors duration-200 hover:text-white hover:bg-[#A96F7C]">Book an Appointment</button>
+                    
+                    <button type="submit" className="mt-3 self-start rounded-md bg-[#4A2C20] px-6 py-3 font-medium text-white transition-colors duration-300 hover:bg-[#B68B55] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A2C20]">Book an Appointment</button>
                 </form>
             </div>
         </section>

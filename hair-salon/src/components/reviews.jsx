@@ -86,8 +86,8 @@ function Reviews() {
     
 
     return(
-        <section id="reviews" className="bg-[#F8F4F0] text-[#302A2B] py-20">
-            <h2 className="w-[90%] max-w-[1200px] mx-auto text-3xl font-semibold pb-8">Reviews</h2>
+        <section id="reviews" className="bg-[#F8F4F0] py-16 text-[#302A2B] lg:py-24">
+            <div className="mx-auto mb-8 w-[90%] max-w-[1200px]"><p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9A6B36]">Kind words</p><h2 className="text-3xl font-semibold md:text-4xl">Client Reviews</h2></div>
 
             <div
                 onMouseEnter={() => setIsHovered(true)}
@@ -107,13 +107,13 @@ function Reviews() {
                 <div className="w-[90%] max-w-[1200px] mx-auto flex gap-3">
 
                     {reviews[currentIndex] && (
-                        <div key={reviews[currentIndex].id} className="bg-[#FFFCFA] p-5 rounded-md flex-1 flex flex-col h-[260px] sm:h-[220px] overflow-hidden">
+                        <div key={reviews[currentIndex].id} className="flex h-[260px] flex-1 flex-col overflow-hidden rounded-xl bg-[#FFFCFA] p-6 shadow-sm sm:h-[220px]">
                             <div className="flex flex-col gap-1 mb-4">
-                                <p className="text-2xl font-semibold">{reviews[currentIndex].name}</p>
+                                <p className="text-xl font-semibold text-[#4A2C20]">{reviews[currentIndex].name}</p>
                                 <p className="text-xs font-semibold">{reviews[currentIndex].role}</p>
                             </div>
-                            <p className="text-sm mb-4">{reviews[currentIndex].message}</p>
-                            <p className="mt-auto">{reviews[currentIndex].rating}</p>
+                            <p className="mb-4 leading-relaxed text-[#756B69]">{reviews[currentIndex].message}</p>
+                            <p className="mt-auto tracking-widest text-[#B68B55]" aria-label={`${reviews[currentIndex].rating} out of 5 stars`}>{'★'.repeat(reviews[currentIndex].rating)}</p>
                         </div>
                     )}
                 </div>
@@ -121,14 +121,18 @@ function Reviews() {
                 <div className="w-[90%] max-w-[1200px] mx-auto flex justify-between items-center mt-5">
 
                     <button 
-                        className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[#302A2B] bg-[#FFFCFA]"
+                        type="button"
+                        aria-label="Previous review"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C9BD] bg-[#FFFCFA] text-[#4A2C20] transition-colors hover:bg-[#4A2C20] hover:text-white"
                         onClick={previousReview}
-                    >L</button>
+                    >‹</button>
 
                     <button 
-                        className="flex items-center justify-center w-10 h-10 p-3 border-2 rounded-[50%] border-[#a7a1a2] text-[#302A2B] bg-[#FFFCFA]" 
+                        type="button"
+                        aria-label="Next review"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C9BD] bg-[#FFFCFA] text-[#4A2C20] transition-colors hover:bg-[#4A2C20] hover:text-white"
                         onClick={nextReview}
-                    >R</button>
+                    >›</button>
                 </div>
             </div>
         </section>

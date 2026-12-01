@@ -1,43 +1,72 @@
+import { useState } from 'react'
 import logo from '../assets/logo-brand/veloura_name.png'
 
-function Header() {
-    return (
-        <header className='border-b border-gray-400 shadow fixed w-full z-20 bg-[#FFFCFA]'>
-            <div className='flex justify-between items-center h-20 w-[90%] max-w-[1200px] mx-auto'>
-                <a href="#home" className='shrink-0'><img src={logo} alt="Veloura" className='w-40 sm:w-48'/></a>
+const links = [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
+    { label: 'Gallery', href: '#gallery' },
+    { label: 'Reviews', href: '#reviews' },
+    // { label: 'Contact', href: '#contact' },
+]
 
-                <button className='lg:hidden flex flex-col gap-1 justify-center items-center w-[42px] h-[42px] bg-[#8B5E3C] rounded-md transition-colors duration-200 hover:bg-[#E8DCD1]'>
-                    <span className='w-[21px] h-[2px] bg-[#5B514B] rounded-full'></span>
-                    <span className='w-[21px] h-[2px] bg-[#5B514B] rounded-full'></span>
-                    <span className='w-[21px] h-[2px] bg-[#5B514B] rounded-full'></span>
+function Header() {
+    const [menuOpen, setMenuOpen] = useState(false)
+
+    const closeMenu = () => setMenuOpen(false)
+
+    return (
+        <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E5DCD5] bg-[#FFFCFA]/95 shadow-sm backdrop-blur">
+            <div className="mx-auto flex h-20 w-[90%] max-w-[1200px] items-center justify-between">
+                <a href="#home" onClick={closeMenu} className="shrink-0" aria-label="Veloura home">
+                    <img src={logo} alt="Veloura" className="w-40 sm:w-48" />
+                </a>
+
+                <button
+                    type="button"
+                    className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md bg-[#4A2C20] transition-colors hover:bg-[#B68B55] lg:hidden"
+                    aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-navigation"
+                    onClick={() => setMenuOpen((open) => !open)}
+                >
+                    <span className={`h-0.5 w-5 rounded-full bg-white transition-transform ${menuOpen ? 'translate-y-2 rotate-45' : ''}`} />
+                    <span className={`h-0.5 w-5 rounded-full bg-white transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
+                    <span className={`h-0.5 w-5 rounded-full bg-white transition-transform ${menuOpen ? '-translate-y-2 -rotate-45' : ''}`} />
                 </button>
 
-                <div className='hidden lg:flex items-center gap-8'>
+                <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+                    <ul className="flex items-center gap-5 text-sm font-medium text-[#302A2B] xl:gap-6">
+                        {links.map((link) => (
+                            <li key={link.href}>
+                                <a href={link.href} className="transition-colors hover:text-[#9A6B36]">{link.label}</a>
+                            </li>
+                        ))}
+                    </ul>
+                    <a href="#booking" className="whitespace-nowrap rounded-full bg-[#4A2C20] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#B68B55]">
+                        Book Appointment
+                    </a>
+                </nav>
+            </div>
 
-                    <ul className='flex items-center gap-5 xl:gap-6 text-sm text-[#5B514B] font-medium'>
-                        <li>
-                            <a href="#home" className='transition-colors duration-200 hover:text-[#8B5E3C]'>Home</a>
-                        </li>
-                        <li>
-                            <a href="#about"className='transition-colors duration-200 hover:text-[#8B5E3C]'>About</a>
-                        </li>
-                        <li>
-                            <a href="#services"className='transition-colors duration-200 hover:text-[#8B5E3C]'>Services</a>
-                        </li>
-                        <li>
-                            <a href="#gallery"className='transition-colors duration-200 hover:text-[#8B5E3C]'>Gallery</a>
-                        </li>
-                        <li>
-                            <a href="#reviews"className='transition-colors duration-200 hover:text-[#8B5E3C]'>Reviews</a>
-                        </li>
-                        <li>
-                            <a href="#contact"className='transition-colors duration-200 hover:text-[#8B5E3C]'>Contact</a>
+            {menuOpen && (
+                <nav id="mobile-navigation" className="border-t border-[#E5DCD5] bg-[#FFFCFA] px-[5%] py-5 shadow-lg lg:hidden" aria-label="Mobile navigation">
+                    <ul className="mx-auto flex max-w-[1200px] flex-col gap-1">
+                        {links.map((link) => (
+                            <li key={link.href}>
+                                <a href={link.href} onClick={closeMenu} className="block rounded-md px-3 py-3 font-medium text-[#302A2B] transition-colors hover:bg-[#F8F4F0] hover:text-[#9A6B36]">
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                        <li className="pt-2">
+                            <a href="#booking" onClick={closeMenu} className="block rounded-md bg-[#4A2C20] px-4 py-3 text-center font-medium text-white transition-colors hover:bg-[#B68B55]">
+                                Book Appointment
+                            </a>
                         </li>
                     </ul>
-
-                    <a href="#booking" className='whitespace-nowrap text-sm font-medium px-5 py-3 bg-[#8B5E3C] text-white rounded-full transition-colors duration-200 hover:bg-[#70482F]'>Book Appointment</a>
-                </div>
-            </div>
+                </nav>
+            )}
         </header>
     )
 }
