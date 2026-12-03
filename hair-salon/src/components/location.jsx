@@ -35,7 +35,7 @@ function Location() {
                         </a>
                     </div>
 
-                    <div className="min-h-[300px] overflow-hidden rounded-xl shadow-sm">
+                    <div  data-aos="zoom-in" className="min-h-[300px] overflow-hidden rounded-xl shadow-sm">
                         <iframe
                             src="https://www.google.com/maps?q=24%20Admiralty%20Way%2C%20Lekki%20Phase%201%2C%20Lagos%2C%20Nigeria&output=embed"
                             title="Salon location on Google Maps"

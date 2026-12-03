@@ -30,7 +30,7 @@ function Services() {
     return (
         <section className="bg-[#F8F4F0] py-16 text-[#302A2B] lg:py-24" id="services">
             <div className="mx-auto w-[90%] max-w-[1200px]">
-                <div className="mb-10 lg:mb-14">
+                <div className="mb-10 lg:mb-14" >
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9A6B36]">What we do</p>
                     <h2 className="text-3xl font-semibold md:text-4xl">Our Services</h2>
                     <p className="mt-3 max-w-xl leading-relaxed text-[#756B69]">
@@ -40,7 +40,7 @@ function Services() {
 
                 <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
                     {services.map((service) => (
-                        <article key={service.id} className="group overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(48,42,43,0.06)] transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(48,42,43,0.12)]">
+                        <article key={service.id} data-aos="fade-up" data-aos-delay={150} className="group overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(48,42,43,0.06)] transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(48,42,43,0.12)]">
                             <div className="overflow-hidden">
                                 <img src={service.image} alt={service.name} loading="lazy" className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                             </div>

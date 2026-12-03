@@ -6,12 +6,12 @@ function Hero() {
             id="home"
             style={{ backgroundImage: `url(${hero})` }}
             className="relative flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat pt-20"
-            // data-aos="fade-in"
+            data-aos="fade-in"
         >
             <div className="absolute inset-0 bg-[#241711]/60" aria-hidden="true" />
 
             <div 
-                data-aos="fade-up" 
+                  data-aos="fade-up"
                 className="relative z-10 mx-auto flex min-h-screen w-[90%] max-w-[1200px] flex-col items-center justify-center gap-5 py-20 text-center text-white
             ">
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E4C79F] sm:text-sm">Welcome to Veloura</p>
@@ -21,7 +21,7 @@ function Hero() {
                 <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
                     Specializing in natural hair care, silk presses, braids, and custom installs. We prioritize the health and integrity of your strands at every appointment.
                 </p>
-                <div className="mt-3 flex flex-wrap justify-center gap-3">
+                <div data-aos="fade-up" data-aos-delay={20} className="mt-3 flex flex-wrap justify-center gap-3">
                     <a href="#booking" className="rounded-md bg-[#4A2C20] px-6 py-3 font-medium text-white transition-colors hover:bg-[#B68B55]">
                         Book an Appointment
                     </a>

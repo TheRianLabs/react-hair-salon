@@ -23,6 +23,8 @@ function Gallery() {
                     {photos.map((photo, index) => (
                         <div
                             key={photo.id}
+                            data-aos="zoom-in"
+                            data-aos-delay={index * 100}
                             className={`group min-h-36 overflow-hidden rounded-lg md:min-h-0 ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''} ${index === 1 ? 'md:col-span-2' : ''}`}
                         >
                             <img

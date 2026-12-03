@@ -42,7 +42,7 @@ Preferred Time: ${formData.time}
 
     return(
         <section id="contact" className="bg-[#FFFCFA] text-[#302A2B]">
-            <div id="booking" data-aos="fade-up" className="mx-auto w-[90%] max-w-[1200px] py-16 lg:py-24">
+            <div id="booking" data-aos="fade-right" className="mx-auto w-[90%] max-w-[1200px] py-16 lg:py-24">
                 <div className="flex flex-col mb-6">
                     <h3 className="text-3xl font-semibold text-[#302A2B] pb-4 md:text-4xl">Book Your Appointment</h3>
                     <p className="max-w-[80ch] ">Ready for a fresh look? Get in touch with us to book your appointment. Our team is here to help you find the perfect style.</p>

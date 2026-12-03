@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -17,11 +16,14 @@ function App() {
   useEffect(() => {
 
     AOS.init({
-      duration: 6000,
-      easing: 'ease-in-out',
+      duration: 900,
+      easing: 'ease-out',
       once: true,
       offset: 100
     });
+
+    window.addEventListener('load', AOS.refresh);
+    return () => window.removeEventListener('load', AOS.refresh);
   }, []);
 
   return (
