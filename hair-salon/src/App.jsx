@@ -1,3 +1,8 @@
+import { useEffect } from 'react'
+
+import AOS from 'aos'
+import 'aos/dist/aos.css'
+
 import Header from './components/header'
 import Hero from './components/hero'
 import About from './components/about'
@@ -9,6 +14,15 @@ import Location from './components/location'
 import Footer from './components/footer'
 
 function App() {
+  useEffect(() => {
+
+    AOS.init({
+      duration: 6000,
+      easing: 'ease-in-out',
+      once: true,
+      offset: 100
+    });
+  }, []);
 
   return (
     <div className='bg-[#FFFCFA]'>
