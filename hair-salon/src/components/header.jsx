@@ -7,7 +7,7 @@ const links = [
     { label: 'Services', href: '#services' },
     { label: 'Gallery', href: '#gallery' },
     { label: 'Reviews', href: '#reviews' },
-    // { label: 'Contact', href: '#contact' },
+    { label: 'Contact', href: '#contact' },
 ]
 
 function Header() {

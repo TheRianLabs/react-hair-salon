@@ -8,8 +8,8 @@ import About from './components/about'
 import Services from './components/services'
 import Gallery from './components/gallery'
 import Reviews from './components/reviews'
+import Appointment from './components/appointment'
 import Contact from './components/contact'
-import Location from './components/location'
 import Footer from './components/footer'
 
 function App() {
@@ -34,8 +34,8 @@ function App() {
       <Services />
       <Gallery />
       <Reviews />
+      <Appointment />
       <Contact />
-      <Location />
       <Footer />
     </div>
   )

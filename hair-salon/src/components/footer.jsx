@@ -8,6 +8,7 @@ function Footer() {
         { label: 'Gallery', href: '#gallery' },
         { label: 'Reviews', href: '#reviews' },
         { label: 'Contact', href: '#contact' },
+        { label: 'Book Appointment', href: '#appointment' },
     ]
 
     return (
