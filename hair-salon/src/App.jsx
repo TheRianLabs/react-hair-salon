@@ -14,16 +14,35 @@ import Footer from './components/footer'
 
 function App() {
   useEffect(() => {
-
     AOS.init({
-      duration: 900,
-      easing: 'ease-out',
-      once: true,
-      offset: 100
+        duration: 900,
+        easing: 'ease-out',
+        once: true,
+        offset: 100,
     });
 
-    window.addEventListener('load', AOS.refresh);
-    return () => window.removeEventListener('load', AOS.refresh);
+    const refreshAOS = () => {
+        AOS.refreshHard();
+    };
+
+    // Check whether the page has already finished loading
+    if (document.readyState === 'complete') {
+        refreshAOS();
+    } else {
+        window.addEventListener('load', refreshAOS, { once: true });
+    }
+
+    // Recalculate positions when images finish loading
+    const handleImageLoad = () => {
+        AOS.refresh();
+    };
+
+    document.addEventListener('load', handleImageLoad, true);
+
+    return () => {
+        window.removeEventListener('load', refreshAOS);
+        document.removeEventListener('load', handleImageLoad, true);
+    };
   }, []);
 
   return (

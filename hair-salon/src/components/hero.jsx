@@ -6,7 +6,6 @@ function Hero() {
             id="home"
             style={{ backgroundImage: `url(${hero})` }}
             className="relative flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat pt-20"
-            data-aos="fade-in"
         >
             <div className="absolute inset-0 bg-[#241711]/60" aria-hidden="true" />
 
