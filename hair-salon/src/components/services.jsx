@@ -1,31 +1,37 @@
-import img1 from '../assets/service/first-service.webp'
-import img2 from '../assets/service/second-service.webp'
-import img3 from '../assets/service/images (7).webp'
+// import img1 from '../assets/service/first-service.webp'
+// import img2 from '../assets/service/second-service.webp'
+// import img3 from '../assets/service/images (7).webp'
+import { useState } from "react";
+import services from "../data/services"
+import ServiceModal from "./service-modal";
 
 function Services() {
-    const services = [
-        {
-            image: img1,
-            name: 'Curly Bob',
-            description: 'A beautifully shaped curly style with definition, movement and a polished finish.',
-            pricing: '10,000',
-            id: 1,
-        },
-        {
-            image: img2,
-            name: 'Protective Styling',
-            description: 'A thoughtful protective style designed to keep your hair comfortable and looking its best.',
-            pricing: '10,000',
-            id: 2,
-        },
-        {
-            image: img3,
-            name: 'Hair Treatment',
-            description: 'Give your hair some care with a nourishing treatment focused on softness and manageability.',
-            pricing: '10,000',
-            id: 3,
-        },
-    ]
+    // const services = [
+    //     {
+    //         image: img1,
+    //         title: 'Curly Bob',
+    //         description: 'A beautifully shaped curly style with definition, movement and a polished finish.',
+    //         pricing: '10,000',
+    //         id: 1,
+    //     },
+    //     {
+    //         image: img2,
+    //         title: 'Protective Styling',
+    //         description: 'A thoughtful protective style designed to keep your hair comfortable and looking its best.',
+    //         pricing: '10,000',
+    //         id: 2,
+    //     },
+    //     {
+    //         image: img3,
+    //         title: 'Hair Treatment',
+    //         description: 'Give your hair some care with a nourishing treatment focused on softness and manageability.',
+    //         pricing: '10,000',
+    //         id: 3,
+    //     },
+    // ];
+    
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedServiceId, setSelectedServiceId] = useState(null);
 
     return (
         <section className="bg-[#F8F4F0] py-16 text-[#302A2B] lg:py-24" id="services">
@@ -42,18 +48,34 @@ function Services() {
                     {services.map((service) => (
                         <article key={service.id} data-aos="fade-up" data-aos-delay={150} className="group overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(48,42,43,0.06)] transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(48,42,43,0.12)]">
                             <div className="overflow-hidden">
-                                <img src={service.image} alt={service.name} loading="lazy" className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                <img src={service.image} alt={service.title} loading="lazy" className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                             </div>
                             <div className="p-6">
-                                <h3 className="mb-3 text-xl font-semibold text-[#4A2C20]">{service.name}</h3>
+                                <h3 className="mb-3 text-xl font-semibold text-[#4A2C20]">{service.title}</h3>
                                 <p className="leading-relaxed text-[#756B69]">{service.description}</p>
                                 {/* Replace demo prices with the salon's confirmed prices before launch. */}
                                 {/* <p className="mt-5 font-semibold text-[#4A2C20]">From ₦{service.pricing}</p> */}
+
+                                <button 
+                                    onClick={() => {
+                                        setSelectedServiceId(service.id);
+                                        setIsModalOpen(true);
+                                    }}
+                                    className="mt-4 text-xl font-bold text-[#4A2C20]"
+                                >
+                                    View more
+                                </button>
                             </div>
                         </article>
                     ))}
                 </div>
             </div>
+
+            <ServiceModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                initialServiceId={selectedServiceId}
+            />
         </section>
     )
 }
