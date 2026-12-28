@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import logo from '../assets/logo-brand/veloura_name.png'
 
 const links = [
@@ -12,8 +12,39 @@ const links = [
 
 function Header() {
     const [menuOpen, setMenuOpen] = useState(false)
+    const menuRef = useRef(null);
+    const buttonRef = useRef(null);
 
     const closeMenu = () => setMenuOpen(false)
+
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (
+                menuRef.current &&
+                !menuRef.current.contains(event.target) &&
+                buttonRef.current &&
+                !buttonRef.current.contains(event.target)
+            ) {
+                closeMenu();
+            }
+        }
+
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [menuOpen]);
 
     return (
         <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E5DCD5] bg-[#FFFCFA]/95 shadow-sm backdrop-blur">
@@ -29,6 +60,7 @@ function Header() {
                     aria-expanded={menuOpen}
                     aria-controls="mobile-navigation"
                     onClick={() => setMenuOpen((open) => !open)}
+                    ref={buttonRef}
                 >
                     <span className={`h-0.5 w-5 rounded-full bg-white transition-transform ${menuOpen ? 'translate-y-2 rotate-45' : ''}`} />
                     <span className={`h-0.5 w-5 rounded-full bg-white transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
@@ -49,8 +81,23 @@ function Header() {
                 </nav>
             </div>
 
+            {/* Backdrop */}
             {menuOpen && (
-                <nav id="mobile-navigation" className="border-t border-[#E5DCD5] bg-[#FFFCFA] px-[5%] py-5 shadow-lg lg:hidden" aria-label="Mobile navigation">
+                <div
+                    className="fixed inset-0 top-20 z-40 bg-black/30"
+                    onClick={closeMenu}
+                    aria-hidden="true"
+                />
+            )}
+
+            {/* Mobile Navigation */}
+            {menuOpen && (
+                <nav 
+                    id="mobile-navigation" 
+                    className="relative z-50 border-t border-[#E5DCD5] bg-[#FFFCFA] px-[5%] py-5 shadow-lg lg:hidden" 
+                    aria-label="Mobile navigation"
+                    ref={menuRef}
+                >
                     <ul className="mx-auto flex max-w-[1200px] flex-col gap-1">
                         {links.map((link) => (
                             <li key={link.href}>

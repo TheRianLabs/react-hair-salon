@@ -12,7 +12,12 @@ function About() {
                 <div className="max-w-xl" data-aos="fade-right">
                     <h3 className="mb-4 text-2xl font-medium leading-snug text-[#4A2C20]">Hair care that makes you feel like yourself.</h3>
                     <p className="leading-8 text-[#756B69]">
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique nemo nostrum eveniet soluta consequuntur, cum totam incidunt, earum quod excepturi sed voluptate. Illo dicta in asperiores distinctio! Dignissimos amet vitae eum voluptates, placeat iure quam iusto! Cum consectetur facere quibusdam.
+                        At Veloura, we believe great hair is about more than just appearance.
+                        It's about feeling confident, comfortable, and completely yourself.
+                        We take the time to understand your style, preferences, and hair needs
+                        so every visit feels personal. From everyday styling to a fresh new
+                        look, our goal is to give you a welcoming experience and results
+                        you'll love walking out with.
                     </p>
                 </div>
                 <img data-aos="fade-left" src={aboutUs} alt="Hair care and styling at Veloura" className="aspect-[4/3] w-full rounded-xl object-cover shadow-md" loading="lazy" />
