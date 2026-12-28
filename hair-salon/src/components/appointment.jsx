@@ -117,62 +117,6 @@ Description: ${formData.description}
                         </div>
 
                         <div className="flex flex-col gap-2">
-                            {/* <label htmlFor="service" className="text-base font-semibold">Service</label>
-                            <select 
-                                name="service" 
-                                id="service"
-                                required
-                                value={formData.service}
-                                onChange={handleChange} 
-                                className="w-full max-w-[768px] bg-[#F8F4F0] border border-[#E5DCD5] text-[#302A2B] rounded-md py-2 px-4"
-                            >
-                                <option value="" disabled>Select a service</option>
-                                <option value="hair-styling">Hair Styling</option>
-                                <option value="hair-treatment">Hair Treatment</option>
-                                <option value="hair-colouring">Hair Colouring</option>
-                            </select> */}
-                            
-
-                            {/* <fieldset className="flex flex-col gap-2">
-                                <legend className="text-base font-semibold">Select Services</legend>
-
-                                <div className="flex gap-2 items-center">
-                                    <input
-                                        type="checkbox"
-                                        id="hair-styling"
-                                        name="services"
-                                        value="Hair Styling"
-                                        checked={formData.services.includes("Hair Styling")}
-                                        onChange={handleServiceChange}
-                                    />
-                                    <label htmlFor="hair-styling">Hair Styling</label>
-                                </div>
-
-                                <div className="flex gap-2 items-center">
-                                    <input
-                                        type="checkbox"
-                                        id="hair-treatment"
-                                        name="services"
-                                        value="Hair Treatment"
-                                        checked={formData.services.includes("Hair Treatment")}
-                                        onChange={handleServiceChange}
-                                    />
-                                    <label htmlFor="hair-treatment">Hair Treatment</label>
-                                </div>
-
-                                <div className="flex gap-2 items-center">
-                                    <input
-                                        type="checkbox"
-                                        id="hair-colouring"
-                                        name="services"
-                                        value="Hair Colouring"
-                                        checked={formData.services.includes("Hair Colouring")}
-                                        onChange={handleServiceChange}
-                                    />
-                                    <label htmlFor="hair-colouring">Hair Colouring</label>
-                                </div>
-                            </fieldset> */}
-
                             <div className="flex flex-col gap-3">
                                 <label className="text-base font-semibold">
                                     Selected Services
@@ -280,6 +224,10 @@ Description: ${formData.description}
                 selectedServices={selectedServices}
                 setSelectedServices={setSelectedServices}
                 onConfirm={handleConfirmServices}
+                onBookService={(service) => {
+                setSelectedServices([service]);
+                setIsServiceModalOpen(false);
+            }}
             />
         </>
     )

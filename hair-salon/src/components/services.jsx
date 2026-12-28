@@ -1,35 +1,8 @@
-// import img1 from '../assets/service/first-service.webp'
-// import img2 from '../assets/service/second-service.webp'
-// import img3 from '../assets/service/images (7).webp'
 import { useState } from "react";
 import services from "../data/services"
 import ServiceModal from "./service-modal";
 
 function Services({ selectedServices, setSelectedServices }) {
-    // const services = [
-    //     {
-    //         image: img1,
-    //         title: 'Curly Bob',
-    //         description: 'A beautifully shaped curly style with definition, movement and a polished finish.',
-    //         pricing: '10,000',
-    //         id: 1,
-    //     },
-    //     {
-    //         image: img2,
-    //         title: 'Protective Styling',
-    //         description: 'A thoughtful protective style designed to keep your hair comfortable and looking its best.',
-    //         pricing: '10,000',
-    //         id: 2,
-    //     },
-    //     {
-    //         image: img3,
-    //         title: 'Hair Treatment',
-    //         description: 'Give your hair some care with a nourishing treatment focused on softness and manageability.',
-    //         pricing: '10,000',
-    //         id: 3,
-    //     },
-    // ];
-    
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedServiceId, setSelectedServiceId] = useState(null);
 
