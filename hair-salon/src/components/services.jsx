@@ -30,9 +30,14 @@ function Services({ selectedServices, setSelectedServices }) {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="flex snap-x snap-mandatory gap-7 overflow-x-auto pb-4 scrollbar-hide sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
                     {services.map((service) => (
-                        <article key={service.id} data-aos="fade-up" data-aos-delay={150} className="group overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(48,42,43,0.06)] transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(48,42,43,0.12)]">
+                        <article 
+                            key={service.id} 
+                            data-aos="fade-up" 
+                            data-aos-delay={150} 
+                            className="group w-[85%] shrink-0 snap-start overflow-hidden rounded-xl bg-white shadow-[0_4px_20px_rgba(48,42,43,0.06)] transition-shadow duration-300 hover:shadow-[0_10px_30px_rgba(48,42,43,0.12)] sm:w-auto"
+                        >
                             <div className="overflow-hidden">
                                 <img src={service.image} alt={service.title} loading="lazy" className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                             </div>
