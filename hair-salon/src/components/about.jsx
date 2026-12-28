@@ -4,7 +4,7 @@ function About() {
     return (
         <section className="mx-auto my-16 w-[90%] max-w-[1200px] text-[#302A2B] lg:my-24" id="about">
             <div className="mb-8" data-aos="fade-up">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9A6B36]">A little about us</p>
+                {/* <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9A6B36]">A little about us</p> */}
                 <h2 className="text-3xl font-semibold md:text-4xl">About Veloura</h2>
             </div>
             

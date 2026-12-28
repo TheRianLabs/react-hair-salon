@@ -44,7 +44,7 @@ const services = [
     ],
   },
   {
-    id: 1,
+    id: 3,
     title: "Wig Installation",
     description: "Beautiful braiding styles with love and luxury. Select any product of your choice.",
     image: img3,

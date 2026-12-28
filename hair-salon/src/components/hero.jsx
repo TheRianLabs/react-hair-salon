@@ -10,7 +10,7 @@ function Hero() {
             <div className="absolute inset-0 bg-[#241711]/60" aria-hidden="true" />
 
             <div 
-                  data-aos="fade-up"
+                data-aos="fade-up"
                 className="relative z-10 mx-auto flex min-h-screen w-[90%] max-w-[1200px] flex-col items-center justify-center gap-5 py-20 text-center text-white
             ">
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E4C79F] sm:text-sm">Welcome to Veloura</p>

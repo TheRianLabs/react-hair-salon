@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -13,6 +13,8 @@ import Contact from './components/contact'
 import Footer from './components/footer'
 
 function App() {
+  const [selectedServices, setSelectedServices] = useState([]);
+
   useEffect(() => {
     AOS.init({
         duration: 900,
@@ -51,10 +53,16 @@ function App() {
       <Header />
       <Hero />
       <About />
-      <Services />
+      <Services
+        selectedServices={selectedServices}
+        setSelectedServices={setSelectedServices}
+      />
       <Gallery />
       <Reviews />
-      <Appointment />
+      <Appointment 
+        selectedServices={selectedServices}
+        setSelectedServices={setSelectedServices}
+      />
       <Contact />
       <Footer />
     </div>

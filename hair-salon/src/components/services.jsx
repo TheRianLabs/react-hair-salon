@@ -5,7 +5,7 @@ import { useState } from "react";
 import services from "../data/services"
 import ServiceModal from "./service-modal";
 
-function Services() {
+function Services({ selectedServices, setSelectedServices }) {
     // const services = [
     //     {
     //         image: img1,
@@ -32,6 +32,19 @@ function Services() {
     
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedServiceId, setSelectedServiceId] = useState(null);
+
+    function handleBookService(subServices) {
+        const servicesToBook = Array.isArray(subServices)
+            ? subServices
+            : [subServices];
+
+        setSelectedServices(servicesToBook);
+        setIsModalOpen(false);
+
+        document.getElementById("appointment")?.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
 
     return (
         <section className="bg-[#F8F4F0] py-16 text-[#302A2B] lg:py-24" id="services">
@@ -75,6 +88,9 @@ function Services() {
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
                 initialServiceId={selectedServiceId}
+                selectedServices={selectedServices}
+                setSelectedServices={setSelectedServices}
+                onBookService={handleBookService}
             />
         </section>
     )
