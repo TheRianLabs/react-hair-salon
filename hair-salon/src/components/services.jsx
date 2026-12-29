@@ -47,14 +47,15 @@ function Services({ selectedServices, setSelectedServices }) {
                                 {/* Replace demo prices with the salon's confirmed prices before launch. */}
                                 {/* <p className="mt-5 font-semibold text-[#4A2C20]">From ₦{service.pricing}</p> */}
 
-                                <button 
+                                <button
                                     onClick={() => {
                                         setSelectedServiceId(service.id);
                                         setIsModalOpen(true);
                                     }}
-                                    className="mt-4 text-xl font-bold text-[#4A2C20]"
+                                    className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#4A2C20] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#6B4030] active:scale-95"
                                 >
-                                    View more
+                                    View Services
+                                    <span aria-hidden="true">→</span>
                                 </button>
                             </div>
                         </article>
