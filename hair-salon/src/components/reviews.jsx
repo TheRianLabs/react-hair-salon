@@ -54,14 +54,14 @@ function Reviews() {
         },
         {
             id: 2,
-            name: 'Sarah James',
+            name: 'Sarah Davison',
             role: 'Regular Client',
             rating: 5,
             message: `Beautiful salon, professional staff and amazing service. I'll definitely be coming back.`
         },
         {
             id: 3,
-            name: 'Ada Gates',
+            name: 'Favor Ani',
             role: 'New Client',
             rating: 5,
             message: 'Every visit is wonderful. I always leave feeling confident and happy with my hair.'
@@ -87,7 +87,10 @@ function Reviews() {
 
     return(
         <section id="reviews" className="bg-[#F8F4F0] py-16 text-[#302A2B] lg:py-24">
-            <div className="mx-auto mb-8 w-[90%] max-w-[1200px]"><p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9A6B36]">Kind words</p><h2 className="text-3xl font-semibold md:text-4xl">Client Reviews</h2></div>
+            <div className="mx-auto mb-8 w-[90%] max-w-[1200px]">
+                {/* <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9A6B36]">Kind words</p> */}
+                <h2 className="text-3xl font-semibold md:text-4xl">What Our Clients Say</h2>
+            </div>
 
             <div
                 onMouseEnter={() => setIsHovered(true)}

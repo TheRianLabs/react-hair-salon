@@ -13,7 +13,7 @@ function Hero() {
                 data-aos="fade-up"
                 className="relative z-10 mx-auto flex min-h-screen w-[90%] max-w-[1200px] flex-col items-center justify-center gap-5 py-20 text-center text-white
             ">
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E4C79F] sm:text-sm">Welcome to Veloura</p>
+                {/* <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E4C79F] sm:text-sm">Welcome to Veloura</p> */}
                 <h1 className="max-w-4xl text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[1.08] tracking-tight text-[#FFFCFA]">
                     Healthy Hair, <span className="text-[#D9B783]">Beautifully Styled</span>
                 </h1>

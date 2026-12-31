@@ -1,6 +1,8 @@
-import img1 from '../assets/service/first-service.webp'
-import img2 from '../assets/service/second-service.webp'
-import img3 from '../assets/service/images (7).webp'
+import img1 from '../assets/service/hair-braiding.webp'
+import img2 from '../assets/service/wig-installation.webp'
+import img3 from '../assets/service/hair-treatment.webp'
+import img4 from '../assets/service/hair-styling.webp'
+import img5 from '../assets/service/hair-colouring.webp'
 
 const services = [
   {
@@ -109,7 +111,7 @@ const services = [
     id: 4,
     title: "Hair Styling",
     description: "Beautiful braiding styles with love and luxury. Select any product of your choice.",
-    image: img3,
+    image: img4,
     subServices: [
       {
         id: 401,
@@ -141,7 +143,7 @@ const services = [
     id: 5,
     title: "Hair Colouring",
     description: "Beautiful braiding styles with love and luxury. Select any product of your choice.",
-    image: img3,
+    image: img5,
     subServices: [
       {
         id: 501,
